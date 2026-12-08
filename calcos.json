@@ -1,0 +1,79 @@
+{
+ "tipo": "pila",
+ "carpeta": "img/calcos/",
+ "velo": 51,
+ "difusion": [
+  2,
+  3
+ ],
+ "visibles": 3,
+ "desorden": 1,
+ "dos_casas": {
+  "color": "#d8d2f1",
+  "opacidad": 74
+ },
+ "obras": [
+  {
+   "id": "mesita",
+   "w": 910,
+   "h": 910,
+   "zoom": 910,
+   "k": 2
+  },
+  {
+   "id": "once",
+   "w": 1842,
+   "h": 2074,
+   "zoom": 2074
+  },
+  {
+   "id": "dibu_1",
+   "w": 1780,
+   "h": 1595,
+   "zoom": 1780
+  },
+  {
+   "id": "11_chica_palmera",
+   "w": 2000,
+   "h": 2000,
+   "zoom": 2000
+  },
+  {
+   "id": "ws1_CON",
+   "w": 1988,
+   "h": 2576,
+   "zoom": 2400
+  },
+  {
+   "id": "wsc",
+   "w": 2674,
+   "h": 2807,
+   "zoom": 2400
+  },
+  {
+   "id": "Escanear",
+   "w": 2042,
+   "h": 2576,
+   "zoom": 2400
+  },
+  {
+   "id": "uncut_edit",
+   "w": 2416,
+   "h": 2446,
+   "zoom": 2400
+  },
+  {
+   "id": "dos_casas",
+   "w": 2000,
+   "h": 2000,
+   "zoom": 2000
+  },
+  {
+   "id": "22-tapa",
+   "w": 562,
+   "h": 745,
+   "zoom": 745,
+   "k": 3
+  }
+ ]
+}
