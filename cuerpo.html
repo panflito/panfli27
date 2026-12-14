@@ -217,7 +217,7 @@ const gcFila=[];let gcUlt='',gcT=0;
 const gcEnviar=()=>{if(!(window.goatcounter&&goatcounter.count))return;while(gcFila.length){try{goatcounter.count(gcFila.shift())}catch(e){}}};
 window.gcListo=gcEnviar;
 // Links con nombre (panflito.com/panfli27/#jig): si el numeral no es una parada, es un apodo.
-// Se guarda en ese navegador y todo lo que esa persona visita se cuenta aparte, como /jig/calcos.
+// Se guarda en ese navegador y todo lo que esa persona visita se cuenta aparte, como /jig/calcos. #sacar borra el apodo.
 let quien='';try{quien=localStorage.getItem('pf-quien')||''}catch(e){}
 const contar=(path,title,evento)=>{const ya=Date.now();if(path===gcUlt&&ya-gcT<3000)return;gcUlt=path;gcT=ya;
   if(quien){path='/'+quien+(path[0]==='/'?'':'/')+path;title='['+quien+'] '+title}
@@ -267,7 +267,7 @@ fetch('mapa.json?v=__V__').then(r=>r.json()).then(datos=>{
     li.appendChild(b);via.appendChild(li);
   });
   {const h=decodeURIComponent(location.hash.slice(1)).split('/')[0].toLowerCase();
-   if(h&&!E.some(e=>e.id===h)&&/^[a-z0-9-]{2,24}$/.test(h)){quien=h;try{localStorage.setItem('pf-quien',h)}catch(e){}
+   if(h&&!E.some(e=>e.id===h)&&/^[a-z0-9-]{2,24}$/.test(h)){quien=h==='sacar'?'':h;try{quien?localStorage.setItem('pf-quien',h):localStorage.removeItem('pf-quien')}catch(e){}
      history.replaceState(null,'',location.pathname+location.search)}}
   desdeHash(false);
   if(!abierta)contar('/','Inicio');
