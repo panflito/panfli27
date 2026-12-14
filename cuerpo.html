@@ -501,7 +501,7 @@ function coleccion(C,e){
     texto.lastChild.addEventListener('click',()=>vista.scrollTo({top:0,behavior:quieto?'auto':'smooth'}));
     const dato=c.dato||(c.tipo?c.tipo+' · '+c.anio:'');texto.classList.toggle('cuento',!!c.md);
     texto.children[0].textContent=c.titulo||'';texto.children[1].textContent=dato;texto.children[1].hidden=!dato;
-    if(c.pronto){texto.children[0].hidden=true;texto.lastChild.hidden=true;texto.children[2].innerHTML='<p class="pronto">Pronto</p>'}
+    if(c.pronto){texto.children[0].hidden=true;texto.lastChild.hidden=true;texto.children[2].innerHTML='<p class="pronto"></p>';texto.children[2].firstChild.textContent=typeof c.pronto==='string'?c.pronto:'Pronto'}
     else if(c.md&&!c.html){fetch(c.md,{cache:'no-cache'}).then(x=>x.text()).then(t=>{c.html=md(t);if(sel===j)texto.children[2].innerHTML=c.html}).catch(()=>{})}
     else texto.children[2].innerHTML=c.html;
     texto.querySelectorAll('.cinta').forEach(cinta);
