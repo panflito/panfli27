@@ -4,9 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Panflito: la casa del árbol de Theo Fernandez Noguera, con sus líneas: Theo y Simón, YouTube, cuentos y columnitas, arte visual y más.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="panflito">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="panflito">
+<meta property="og:description" content="Theo Fernandez Noguera · Proyectos y propuestas">
+<meta property="og:url" content="https://panflito.com/panfli27/">
+<meta property="og:image" content="https://panflito.com/panfli27/img/vista-previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="panflito: cinco líneas de subte de colores">
+<meta name="twitter:card" content="summary_large_image">
 <title>PANFLITO</title>
 <link rel="preload" href="img/mapa.png" as="image" fetchpriority="high">
-<link rel="preload" href="mapa.json?v=202612082106" as="fetch" crossorigin>
+<link rel="preload" href="mapa.json?v=202612140654" as="fetch" crossorigin>
 <!-- Visitas (GoatCounter, panel en panflito.goatcounter.com). Sin cookies; carga aparte y no frena la página.
      Las visitas se cuentan desde la página (inicio, cada estación y cada ítem), por eso no_onload. -->
 <script data-goatcounter="https://panflito.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="//gc.zgo.at/count.js" onload="window.gcListo&&gcListo()"></script>
@@ -245,7 +256,7 @@ let paso=150;
 const medirPaso=()=>{const W=riel.clientWidth||innerWidth;const mx=Math.max(1,...Object.values(E.reduce((o,e)=>(o[e.k]=(o[e.k]||0)+1,o),{})));paso=Math.round(Math.max(Math.min(150,W*.36),n>mx?W/(n-mx):0));document.documentElement.style.setProperty('--celda',paso+'px')};
 const ancho=()=>paso;
 
-fetch('mapa.json?v=202612082106').then(r=>r.json()).then(datos=>{
+fetch('mapa.json?v=202612140654').then(r=>r.json()).then(datos=>{
   M=datos;
   // recorrido: las líneas en orden, y de cada una primero la principal y después las chicas. Es circular.
   M.orden.forEach(k=>{const l=M.lineas[k];
@@ -370,7 +381,7 @@ addEventListener('resize',()=>{if(innerWidth===anchoV)return;anchoV=innerWidth;m
 
 /* ---- lo que hay en cada parada ---- */
 const datos={},elegidas={};
-const traer=k=>datos[k]=datos[k]||fetch(k+'.json?v=202612082106').then(r=>r.json()).catch(e=>{datos[k]=null;throw e});
+const traer=k=>datos[k]=datos[k]||fetch(k+'.json?v=202612140654').then(r=>r.json()).catch(e=>{datos[k]=null;throw e});
 
 /* ---- carga anticipada ----
    Al entrar: el mapa; después, lo primero de cada línea en este orden: celeste, amarilla, violeta, verde, roja.
@@ -542,7 +553,7 @@ function coleccion(C,e){
    usa la versión "pila" (1300 px) y cambia a la de "zoom" (2400 px) solo al pellizcar o si queda arriba un rato;
    las de abajo usan versiones chicas ya difuminadas; las que no se ven sueltan sus imágenes. */
 let calcoOrden=null,calcoTop=0,calcoPista=true;
-const calcoUrl=(C,capa,id)=>C.carpeta+capa+'/'+encodeURIComponent(id)+'.webp?v=202612082106';
+const calcoUrl=(C,capa,id)=>C.carpeta+capa+'/'+encodeURIComponent(id)+'.webp?v=202612140654';
 const calcoOrdenDe=C=>{if(!calcoOrden){calcoOrden=C.obras.map(o=>o.id);for(let i=calcoOrden.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[calcoOrden[i],calcoOrden[j]]=[calcoOrden[j],calcoOrden[i]]}}return calcoOrden};
 // difusas hechas para dos escalas: celular y pantallas anchas (ahí las hojas se ven más grandes)
 const calcoEscala=(C,W,H)=>Math.min((W-90)/Math.max(...C.obras.map(o=>o.w*(o.k||1))),(H-110)/Math.max(...C.obras.map(o=>o.h*(o.k||1))));
