@@ -222,10 +222,10 @@ let quien='';try{quien=localStorage.getItem('pf-quien')||''}catch(e){}
 // Paradas con "oculta": true en mapa.json: aparecen solo con pase. El pase se gana con un link especial
 // (se compara su huella, no la palabra) o con 51 entradas separadas por al menos 51 minutos, en ese navegador.
 const huella=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0).toString(36)};
-let pase=false;
+let pase=false,llave=false;
 try{const ya=Date.now(),v=JSON.parse(localStorage.getItem('pf-v')||'{"n":0,"t":0}');
   if(ya-v.t>=51*60000)v.n++;v.t=ya;
-  if(huella(decodeURIComponent(location.hash.slice(1)).split('/')[0].toLowerCase())==='osvmul')v.p=1;
+  if(huella(decodeURIComponent(location.hash.slice(1)).split('/')[0])==='n19rpb'){v.p=1;llave=true}
   pase=!!v.p||v.n>=51;localStorage.setItem('pf-v',JSON.stringify(v));
   if(pase&&!v.p&&!quien)quien='v51'}catch(e){}
 const contar=(path,title,evento)=>{const ya=Date.now();if(path===gcUlt&&ya-gcT<3000)return;gcUlt=path;gcT=ya;
@@ -275,7 +275,7 @@ fetch('mapa.json?v=__V__').then(r=>r.json()).then(datos=>{
     b.addEventListener('click',()=>ir(i,true));
     li.appendChild(b);via.appendChild(li);
   });
-  {const h=decodeURIComponent(location.hash.slice(1)).split('/')[0].toLowerCase();
+  {const h=llave?'xx':decodeURIComponent(location.hash.slice(1)).split('/')[0].toLowerCase();
    if(h&&!E.some(e=>e.id===h)&&/^[a-z0-9-]{2,24}$/.test(h)){quien=h==='sacar'?'':h;try{quien?localStorage.setItem('pf-quien',h):localStorage.removeItem('pf-quien')}catch(e){}
      history.replaceState(null,'',location.pathname+location.search)}}
   desdeHash(false);
