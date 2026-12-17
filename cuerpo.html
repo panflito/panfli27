@@ -219,6 +219,15 @@ window.gcListo=gcEnviar;
 // Links con nombre (panflito.com/panfli27/#jig): si el numeral no es una parada, es un apodo.
 // Se guarda en ese navegador y todo lo que esa persona visita se cuenta aparte, como /jig/calcos. #sacar borra el apodo.
 let quien='';try{quien=localStorage.getItem('pf-quien')||''}catch(e){}
+// Paradas con "oculta": true en mapa.json: aparecen solo con pase. El pase se gana con un link especial
+// (se compara su huella, no la palabra) o con 51 entradas separadas por al menos 51 minutos, en ese navegador.
+const huella=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0).toString(36)};
+let pase=false;
+try{const ya=Date.now(),v=JSON.parse(localStorage.getItem('pf-v')||'{"n":0,"t":0}');
+  if(ya-v.t>=51*60000)v.n++;v.t=ya;
+  if(huella(decodeURIComponent(location.hash.slice(1)).split('/')[0].toLowerCase())==='osvmul')v.p=1;
+  pase=!!v.p||v.n>=51;localStorage.setItem('pf-v',JSON.stringify(v));
+  if(pase&&!v.p&&!quien)quien='v51'}catch(e){}
 const contar=(path,title,evento)=>{const ya=Date.now();if(path===gcUlt&&ya-gcT<3000)return;gcUlt=path;gcT=ya;
   if(quien){path='/'+quien+(path[0]==='/'?'':'/')+path;title='['+quien+'] '+title}
   gcFila.push({path,title,event:!!evento});gcEnviar()};
@@ -234,7 +243,7 @@ const medirPaso=()=>{const W=riel.clientWidth||innerWidth;const mx=Math.max(1,..
 const ancho=()=>paso;
 
 fetch('mapa.json?v=__V__').then(r=>r.json()).then(datos=>{
-  M=datos;
+  M=datos;if(!pase)M.paradas=M.paradas.filter(p=>!p.oculta);
   // recorrido: las líneas en orden, y de cada una primero la principal y después las chicas. Es circular.
   M.orden.forEach(k=>{const l=M.lineas[k];
     M.paradas.filter(p=>p.linea==k).sort((a,b)=>(a.tipo==='principal'?0:1)-(b.tipo==='principal'?0:1))
