@@ -120,6 +120,21 @@
    "tipo": "chica",
    "nombre": "Columnitas",
    "contenido": "columnitas"
+  },
+  {
+   "x": 0.3787,
+   "y": 0.0621,
+   "linea": 3,
+   "tipo": "chica",
+   "nombre": "SOUNDCLOUD",
+   "oculta": true,
+   "url": "https://soundcloud.com/theo-fernandez-noguera",
+   "destino": "SoundCloud",
+   "embed": {
+    "src": "https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Ftheo-fernandez-noguera&color=%2335743f&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false",
+    "alto": 352,
+    "titulo": "Theo en SoundCloud"
+   }
   }
  ],
  "orden": [
