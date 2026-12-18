@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>PANFLITO</title>
 <link rel="preload" href="img/mapa.png" as="image" fetchpriority="high">
-<link rel="preload" href="mapa.json?v=202612170438" as="fetch" crossorigin>
+<link rel="preload" href="mapa.json?v=202612180426" as="fetch" crossorigin>
 <!-- Visitas (GoatCounter, panel en panflito.goatcounter.com). Sin cookies; carga aparte y no frena la página.
      Las visitas se cuentan desde la página (inicio, cada estación y cada ítem), por eso no_onload. -->
 <script data-goatcounter="https://panflito.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="//gc.zgo.at/count.js" onload="window.gcListo&&gcListo()"></script>
@@ -44,7 +44,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 /* el nombre queda para Google y lectores de pantalla; a la vista, solo el dibujo */
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
-.pagina{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:72px 64px}
+.pagina{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:calc(72px + env(safe-area-inset-top,0px));padding-bottom:64px}
 .pagina.fuera{visibility:hidden}
 /* la tinta del dibujo va del 4,36% al 94,07% del ancho de la imagen: se corre 0,79% a la derecha para que quede centrada */
 .mapa{position:relative;width:100%;max-width:520px;margin:0 auto;left:.79%;transform-origin:0 0}
@@ -265,7 +265,7 @@ let paso=150;
 const medirPaso=()=>{const W=riel.clientWidth||innerWidth;const mx=Math.max(1,...Object.values(E.reduce((o,e)=>(o[e.k]=(o[e.k]||0)+1,o),{})));paso=Math.round(Math.max(Math.min(150,W*.36),n>mx?W/(n-mx):0));document.documentElement.style.setProperty('--celda',paso+'px')};
 const ancho=()=>paso;
 
-fetch('mapa.json?v=202612170438').then(r=>r.json()).then(datos=>{
+fetch('mapa.json?v=202612180426').then(r=>r.json()).then(datos=>{
   M=datos;if(!pase)M.paradas=M.paradas.filter(p=>!p.oculta);
   // recorrido: las líneas en orden, y de cada una primero la principal y después las chicas. Es circular.
   M.orden.forEach(k=>{const l=M.lineas[k];
@@ -390,7 +390,7 @@ addEventListener('resize',()=>{if(innerWidth===anchoV)return;anchoV=innerWidth;m
 
 /* ---- lo que hay en cada parada ---- */
 const datos={},elegidas={};
-const traer=k=>datos[k]=datos[k]||fetch(k+'.json?v=202612170438').then(r=>r.json()).catch(e=>{datos[k]=null;throw e});
+const traer=k=>datos[k]=datos[k]||fetch(k+'.json?v=202612180426').then(r=>r.json()).catch(e=>{datos[k]=null;throw e});
 
 /* ---- carga anticipada ----
    Al entrar: el mapa; después, lo primero de cada línea en este orden: celeste, amarilla, violeta, verde, roja.
@@ -562,7 +562,7 @@ function coleccion(C,e){
    usa la versión "pila" (1300 px) y cambia a la de "zoom" (2400 px) solo al pellizcar o si queda arriba un rato;
    las de abajo usan versiones chicas ya difuminadas; las que no se ven sueltan sus imágenes. */
 let calcoOrden=null,calcoTop=0,calcoPista=true;
-const calcoUrl=(C,capa,id)=>C.carpeta+capa+'/'+encodeURIComponent(id)+'.webp?v=202612170438';
+const calcoUrl=(C,capa,id)=>C.carpeta+capa+'/'+encodeURIComponent(id)+'.webp?v=202612180426';
 const calcoOrdenDe=C=>{if(!calcoOrden){calcoOrden=C.obras.map(o=>o.id);for(let i=calcoOrden.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[calcoOrden[i],calcoOrden[j]]=[calcoOrden[j],calcoOrden[i]]}}return calcoOrden};
 // difusas hechas para dos escalas: celular y pantallas anchas (ahí las hojas se ven más grandes)
 const calcoEscala=(C,W,H)=>Math.min((W-90)/Math.max(...C.obras.map(o=>o.w*(o.k||1))),(H-110)/Math.max(...C.obras.map(o=>o.h*(o.k||1))));
