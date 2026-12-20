@@ -1,0 +1,12 @@
+[
+ {
+  "id": "algun-dia",
+  "nombre": "*",
+  "pronto": "Algún día nuevos cuentos"
+ },
+ {
+  "id": "pronto",
+  "nombre": "Pronto",
+  "pronto": true
+ }
+]
